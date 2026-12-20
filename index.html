@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow, noarchive">
+
+    <title>Pour toi ❤️</title>
+
+    <style>
+
+        /* PARAMÈTRES GÉNÉRAUX */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #F5EBDD;
+            font-family: "Comic Sans MS", "Comic Sans", cursive;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* PARAMÈTRES DES PAGES */
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            overflow: hidden;
+            transition: opacity 0.8s ease;
+            cursor: pointer;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 1;
+        }
+
+        /* PAGE D'ACCUEIL */
+
+        #accueil {
+            background: #F5EBDD;
+            color: #633B27;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 25px;
+            z-index: 10;
+        }
+
+        #accueil h1 {
+            font-size: clamp(28px, 7vw, 55px);
+            font-weight: normal;
+            line-height: 1.4;
+        }
+
+        /* PETIT CŒUR */
+
+        #coeur {
+            width: 45px;
+            height: 45px;
+            margin-top: 25px;
+            overflow: visible;
+            flex-shrink: 0;
+            transition: transform 1.2s ease-in-out;
+        }
+
+        #coeur.grandir {
+            transform: scale(100);
+        }
+
+        /* PHOTOS EN PLEIN ÉCRAN */
+
+        .photo {
+            background-color: #F5EBDD;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* TEXTE SUR LES PHOTOS */
+
+        .texte {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 80px 25px 12vh;
+            text-align: center;
+            color: white;
+            font-size: clamp(24px, 6vw, 45px);
+            line-height: 1.4;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+
+            background: linear-gradient(
+                transparent,
+                rgba(0,0,0,0.65)
+            );
+        }
+
+        /* DERNIÈRE PAGE */
+
+        .fin {
+            background: #F5EBDD;
+            color: #633B27;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .fin h2 {
+            font-size: 32px;
+            font-weight: normal;
+        }
+
+        .fin p {
+            margin-top: 25px;
+            font-size: 16px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- PAGE 1 : ACCUEIL -->
+
+    <section class="slide active" id="accueil">
+
+        <h1>
+            Joyeux anniversaire,<br>
+            mon amour
+        </h1>
+
+        <svg id="coeur" viewBox="0 0 40 40">
+            <path
+                fill="#633B27"
+                d="M20 35
+                   C12 28 1 21 3 12
+                   C5 2 17 2 20 12
+                   C24 2 36 2 38 12
+                   C40 22 28 30 20 35Z">
+            </path>
+        </svg>
+
+    </section>
+
+
+    <!-- PAGE 2 : PREMIÈRE PHOTO -->
+
+    <section class="slide photo"
+             style="background-image: url('photos/photo1.jpg');">
+
+        <!-- Photo à mettre -->
+
+        <div class="texte">
+            Tout commence par un petit flocon
+        </div>
+
+    </section>
+
+
+    <!-- PAGE 3 : DEUXIÈME PHOTO -->
+
+    <section class="slide photo"
+             style="background-image: url('photos/photo2.jpg');">
+
+        <!-- Photo à mettre -->
+
+        <div class="texte">
+            Ton texte à écrire ici
+        </div>
+
+    </section>
+
+
+    <!-- PAGE 4 : TROISIÈME PHOTO -->
+
+    <section class="slide photo"
+             style="background-image: url('photos/photo3.jpg');">
+
+        <!-- Photo à mettre -->
+
+        <div class="texte">
+            Ton texte à écrire ici
+        </div>
+
+    </section>
+
+
+    <!-- AJOUTER LES NOUVELLES PAGES ICI -->
+
+
+    <!-- DERNIÈRE PAGE -->
+
+    <section class="slide fin">
+
+        <h2>Je t'aime ♡</h2>
+
+        <p>Toucher pour revivre notre histoire</p>
+
+    </section>
+
+
+    <!-- GESTION DES ANIMATIONS -->
+
+    <script>
+
+        const slides = document.querySelectorAll(".slide");
+        const coeur = document.getElementById("coeur");
+        const accueil = document.getElementById("accueil");
+
+        let pageActuelle = 0;
+        let animationEnCours = false;
+
+        function pageSuivante() {
+
+            if (animationEnCours) return;
+
+            animationEnCours = true;
+
+            // Animation spéciale de la première page
+
+            if (pageActuelle === 0) {
+
+                slides[1].classList.add("active");
+
+                coeur.classList.add("grandir");
+
+                setTimeout(() => {
+
+                    accueil.classList.remove("active");
+                    pageActuelle = 1;
+
+                }, 1200);
+
+                setTimeout(() => {
+
+                    coeur.classList.remove("grandir");
+                    animationEnCours = false;
+
+                }, 2100);
+
+                return;
+            }
+
+            // Transition entre les photos
+
+            slides[pageActuelle].classList.remove("active");
+
+            pageActuelle++;
+
+            // Recommencer à la fin
+
+            if (pageActuelle >= slides.length) {
+                pageActuelle = 0;
+            }
+
+            slides[pageActuelle].classList.add("active");
+
+            setTimeout(() => {
+                animationEnCours = false;
+            }, 850);
+        }
+
+        document.addEventListener("click", pageSuivante);
+
+    </script>
+
+</body>
+</html>
